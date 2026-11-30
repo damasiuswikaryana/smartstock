@@ -107,6 +107,7 @@ class AdmPtwController extends Controller
                         'po_id'             => $idPo,
                         'item_varian_id'    => $itemVarian->item_varian_id,
                         'prf_jum'           => 0,
+                        'in_jum'            => $itemVarian->qty,
                         'note'              => NULL,
                     ]);
                 }
@@ -138,6 +139,7 @@ class AdmPtwController extends Controller
             $child->qty_po = PoChild::where('po_id', $child->po_id)
                 ->where('item_varian_id', $child->item_varian_id)
                 ->value('qty');
+            $child->in_jum = $child->in_jum ?? ($child->qty_po ?? 0);
         }
         return view('pages.ptw.detail', compact('data', 'po'));
     }
@@ -184,6 +186,7 @@ class AdmPtwController extends Controller
                     'po_id'             => $poId,
                     'item_varian_id'    => $itemVarian->item_varian_id,
                     'prf_jum'           => 0,
+                    'in_jum'            => $itemVarian->qty,
                     'note'              => NULL,
                 ]);
             }
@@ -200,6 +203,7 @@ class AdmPtwController extends Controller
                 PtwChild::where('id', $item['child_id'])
                     ->update([
                         'prf_jum' => $item['prf_jum'],
+                        'in_jum'  => (int) ($item['in_jum'] ?? 0),
                         'note'    => $item['note'],
                     ]);
             }

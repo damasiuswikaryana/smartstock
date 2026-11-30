@@ -45,12 +45,10 @@
                                         PRF Number
                                     </div>
                                     <div class="ms-0 me-auto fw-bold col-6">
-                                        @foreach ($data->child->unique('po_id') as $child)
-                                            @foreach (explode(',', $child->poMaster->prf_number) as $prf)
-                                                <span class="badge bg-primary me-1 f-14">
-                                                    {{ trim($prf) }}
-                                                </span>
-                                            @endforeach
+                                        @foreach ($data->child->unique('po_id')->flatMap(fn($c) => explode(',', (string) $c->poMaster->prf_number))->map(fn($p) => trim($p))->filter()->unique()->values() as $prf)
+                                            <span class="badge bg-primary me-1 f-14">
+                                                {{ $prf }}
+                                            </span>
                                         @endforeach
                                     </div>
                                 </li>
@@ -205,7 +203,12 @@
                                                 <label class="fw-bold mb-1">PO</label>
                                                 <h3>{{ $child->qty_po ?? 0 }}</h3>
                                             </div>
-                                            <div class="col-3">
+                                            <div class="col-1">
+                                                <label class="fw-bold mb-1">IN</label>
+                                                <input name="items[{{ $child->id }}][in_jum]" type="number"
+                                                    min="0" class="form-control" value="{{ $child->in_jum }}">
+                                            </div>
+                                            <div class="col-2">
                                                 <label class="fw-bold mb-1">Note</label>
                                                 <input name="items[{{ $child->id }}][note]" type="text"
                                                     class="form-control" value="{{ $child->note }}"

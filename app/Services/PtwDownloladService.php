@@ -18,6 +18,7 @@ class PtwDownloladService
             $child->qty_po = PoChild::where('po_id', $child->po_id)
                 ->where('item_varian_id', $child->item_varian_id)
                 ->value('qty');
+            $child->in_jum = $child->in_jum ?? ($child->qty_po ?? 0);
         }
         $gudang         = User::role('gudang')->first();
 

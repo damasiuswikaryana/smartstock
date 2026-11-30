@@ -193,12 +193,7 @@
                     </tr>
                     <tr>
                         <td width="30%"><b>PRF NO.</b></td>
-                        <td>: @foreach ($data->child->unique('po_id') as $child)
-                                @foreach (explode(',', $child->poMaster->prf_number) as $prf)
-                                    {{ trim($prf) . ', ' }}
-                                @endforeach
-                            @endforeach
-                        </td>
+                        <td>: {{ $data->child->unique('po_id')->flatMap(fn($c) => explode(',', (string) $c->poMaster->prf_number))->map(fn($p) => trim($p))->filter()->unique()->values()->implode(', ') }}</td>
                     </tr>
                     <tr>
                         <td><b>TGL MASUK</b></td>
@@ -230,7 +225,8 @@
             <th width="10%">Unit</th>
             <th width="25%">Keterangan</th>
         </tr>
-        @foreach ($data->child as $child)
+        {{-- item dengan IN = 0 tidak ditampilkan --}}
+        @foreach ($data->child->filter(fn($c) => (int) $c->in_jum > 0)->values() as $child)
             <tr>
                 <td class="text-center" width="3%">{{ $loop->iteration }}</td>
                 <td width="35%">
@@ -239,7 +235,7 @@
                 </td>
                 <td class="text-center" width="8%">{{ $child->prf_jum }}</td>
                 <td class="text-center" width="8%">{{ $child->qty_po ?? 0 }}</td>
-                <td class="text-center" width="8%">{{ $child->qty_po ?? 0 }}</td>
+                <td class="text-center" width="8%">{{ $child->in_jum }}</td>
                 <td class="text-center" width="10%">{{ $child->varian->satuan->satuan ?? '' }}</td>
                 <td width="25%">{{ $child->note }}</td>
             </tr>
