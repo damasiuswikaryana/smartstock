@@ -86,7 +86,11 @@ class Po extends Model
         $total_after_disc = $subtotal - $disc_amount - $voucher_toko - $potongan;
 
         $tax_amount      = (float) $this->tax / 100 * $subtotal_pph;
-        $ppn_amount      = (float) $this->ppn / 100 * $total_after_disc;
+        // PPN hanya untuk item yang ditandai PPN. Diskon/voucher/potongan dialokasikan proporsional,
+        // sehingga dasar PPN = total_after_disc dikurangi porsi item Non-PPN.
+        $subtotal_non_ppn = $children->where('ppn', 0)->sum(fn($c) => $c->unit_price * $c->qty);
+        $ppn_base         = $subtotal > 0 ? $total_after_disc * ($subtotal - $subtotal_non_ppn) / $subtotal : 0;
+        $ppn_amount       = (float) $this->ppn / 100 * $ppn_base;
         // PPH (dipotong) mengurangi, PPN menambah
         $total_after_tax = $total_after_disc - $tax_amount + $ppn_amount;
 

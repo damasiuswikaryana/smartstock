@@ -95,12 +95,13 @@
                                             $satuan_id = optional($detail)->satuan_id ?? 0;
                                             $nilai = optional($detail)->unit_price ?? 0;
                                             $pph = optional($detail)->pph;
+                                            $ppn = optional($detail)->ppn ?? 1;
                                         @endphp
                                         <div class="row mb-2 align-items-center">
                                             <div class="col-1 text-center">
                                                 <i class="fs-3 ph-duotone ph-arrow-elbow-down-right"></i>
                                             </div>
-                                            <div class="col-12 col-lg-4">
+                                            <div class="col-12 col-lg-2">
                                                 <input type="text" class="form-control"
                                                     value="{{ $variant->name_varian }}" disabled>
                                             </div>
@@ -134,6 +135,15 @@
                                                         value="0">Non-PPh</option>
                                                     <option @if ($pph == 1) selected @endif
                                                         value="1">PPh</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-4 col-lg-2">
+                                                <select class="form-select"
+                                                    name="items[{{ $variant->id }}][ppn_variant]">
+                                                    <option @if ($ppn == 1) selected @endif
+                                                        value="1">PPN</option>
+                                                    <option @if ($ppn == 0) selected @endif
+                                                        value="0">Non-PPN</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -410,7 +420,7 @@
                         <div class="col-1 text-center">
                             <i class="fs-3 ph-duotone ph-arrow-elbow-down-right"></i>
                         </div>
-                        <div class="col-12 col-lg-4">
+                        <div class="col-12 col-lg-2">
                             <input type="text" class="form-control" value="${variant.name_varian}" disabled>
                         </div>
                         <div class="col-4 col-lg-2">
@@ -429,6 +439,12 @@
                             <select class="form-select" name="items[${variant.id}][pph_variant]">
                                 <option value="0">Non-PPh</option>
                                 <option value="1">PPh</option>
+                            </select>
+                        </div>
+                        <div class="col-4 col-lg-2">
+                            <select class="form-select" name="items[${variant.id}][ppn_variant]">
+                                <option value="1">PPN</option>
+                                <option value="0">Non-PPN</option>
                             </select>
                         </div>
                     </div>`;

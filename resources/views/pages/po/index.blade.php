@@ -623,7 +623,7 @@
                         <div class="col-1 text-center">
                             <i class="fs-3 ph-duotone ph-arrow-elbow-down-right"></i>
                         </div>
-                        <div class="col-12 col-lg-4">
+                        <div class="col-12 col-lg-2">
                             <input type="text" class="form-control" value="${variant.name_varian}" disabled>
                         </div>
                         <div class="col-4 col-lg-2">
@@ -643,6 +643,12 @@
                             <select class="form-select" name="item[${index}][variants][${variant.id}][pph_variant]">
                                 <option value="0">Non-PPh</option>
                                 <option value="1">PPh</option>
+                            </select>
+                        </div>
+                        <div class="col-4 col-lg-2">
+                            <select class="form-select" name="item[${index}][variants][${variant.id}][ppn_variant]">
+                                <option value="1">PPN</option>
+                                <option value="0">Non-PPN</option>
                             </select>
                         </div>
                     </div>`;

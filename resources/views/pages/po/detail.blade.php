@@ -219,6 +219,9 @@
                                             @if ($child->pph)
                                                 <span class="badge bg-secondary rounded-pill">PPH</span>
                                             @endif
+                                            @if ($child->ppn)
+                                                <span class="badge bg-info rounded-pill">PPN</span>
+                                            @endif
                                         </div>
                                         <div>
                                             <span class="f-14 badge bg-primary rounded-pill me-2">x

@@ -252,6 +252,7 @@ class AdmPoController extends Controller
                             'satuan_id'         => $variant['satuan'],
                             'unit_price'        => angkaDesimal($variant['nilai_variant']),
                             'pph'               => $variant['pph_variant'],
+                            'ppn'               => $variant['ppn_variant'] ?? 1,
                         ]);
                     }
                 }
@@ -367,6 +368,7 @@ class AdmPoController extends Controller
                             'satuan_id'         => $item['satuan'],
                             'unit_price'        => angkaDesimal($item['nilai_variant']),
                             'pph'               => $item['pph_variant'] ?? 0,
+                            'ppn'               => $item['ppn_variant'] ?? 1,
                         ]
                     );
                     $keptVariants[] = $item['item_varian_id'];
