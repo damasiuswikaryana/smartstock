@@ -293,6 +293,9 @@
         <tr>
             <td colspan="5" style="padding:10px;">
                 <b>Notes :</b>
+                @if (!empty($data->note))
+                    <br>{!! nl2br(e($data->note)) !!}
+                @endif
                 <br>- This document generated at {{ tanggalIndoWaktuLidgkap(date('Y-m-d H:i:s')) }}
             </td>
             <td colspan="2" style="padding:10px;">

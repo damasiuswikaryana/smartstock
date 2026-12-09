@@ -92,6 +92,14 @@
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-start">
                                     <div class="ms-0 me-auto col-6">
+                                        Notes
+                                    </div>
+                                    <div class="ms-0 me-auto fw-bold col-6">
+                                        {!! $data->note ? nl2br(e($data->note)) : '-' !!}
+                                    </div>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-start">
+                                    <div class="ms-0 me-auto col-6">
                                         Status
                                     </div>
                                     <div class="ms-0 me-auto col-6" id="po_status">
