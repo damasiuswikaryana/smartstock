@@ -315,7 +315,9 @@
         @php
             // [label, nilai, bold, selalu tampil]
             $summaryRows = [
-                [$totals['ukuran_khusus'] > 0 ? 'Sub Total (incl. Custom Size)' : 'Sub Total', $totals['subtotal'], false, true],
+                ['Sub Total Items', $totals['subtotal_items'], false, false],
+                ['Custom Size', $totals['ukuran_khusus'], false, false],
+                ['Sub Total', $totals['subtotal'], false, true],
                 ['Discount', $totals['disc_amount'], false, false],
                 ['Voucher Toko', $totals['voucher_toko'], false, false],
                 ['Potongan', $totals['potongan'], false, false],
@@ -327,6 +329,10 @@
                 ['Total', $totals['total_after_dp'], true, true],
                 ['Total Gross', (float) $data->total_gross, false, false],
             ];
+            // rincian Sub Total Items & Custom Size hanya ditampilkan jika ukuran khusus terisi
+            if (round($totals['ukuran_khusus'], 2) == 0) {
+                $summaryRows = array_slice($summaryRows, 2);
+            }
             $summaryRows = array_values(array_filter($summaryRows, fn($r) => $r[3] || round($r[1], 2) != 0));
         @endphp
         @foreach ($summaryRows as $i => $row)
