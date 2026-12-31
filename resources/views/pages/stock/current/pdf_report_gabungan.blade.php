@@ -173,8 +173,8 @@
                         <thead>
                             <tr>
                                 <th class="tb_head" style="width:5%;">NO</th>
-                                <th class="tb_head nowrap">SKU</th>
-                                <th class="tb_head">ITEM</th>
+                                <th class="tb_head nowrap" style="width:1%;">SKU</th>
+                                <th class="tb_head nowrap">ITEM</th>
                                 <th class="tb_head" style="width:12%;">VARIANT</th>
                                 <th class="tb_head" style="width:7%;">QTY</th>
                                 <th class="tb_head" style="width:24%;">NOTE</th>
@@ -189,7 +189,7 @@
                                     <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
                                         <td class="text-center nowrap">{{ $stock->item_varian->sku_varian }}</td>
-                                        <td>{{ $stock->item_varian->name_varian }}</td>
+                                        <td class="nowrap">{{ $stock->item_varian->name_varian }}</td>
                                         <td class="text-center">{{ $stock->item_varian->kode_varian }}</td>
                                         <td class="text-center">{{ $stock->jumlah }}</td>
                                         <td></td>
