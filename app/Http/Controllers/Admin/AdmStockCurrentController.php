@@ -149,6 +149,19 @@ class AdmStockCurrentController extends Controller
         return $pdf->stream($filename);
     }
 
+    public function downloadReportGabungan($whid, $cat, StockReportService $reportService)
+    {
+        $pdf    = $reportService->generatePdfGabungan($whid, $cat);
+        if ($whid != "all") {
+            $werehouse = namaLokasi($whid);
+        } else {
+            $werehouse = "Semua Gudang";
+        }
+        $waktu          = tanggalIndoWaktu(date('Y-m-d H:i:s'));
+        $filename       = 'Stock Report Gabungan - ' . $werehouse . ' - ' . $waktu . '.pdf';
+        return $pdf->stream($filename);
+    }
+
     public function edit(int $id)
     {
         $data               = Stock::where('id', $id)->first();

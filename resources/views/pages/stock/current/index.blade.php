@@ -31,6 +31,13 @@
                         <span>Download Data</span></button>
                 </div>
                 <div class="">
+                    <button id="btnDownloadGabungan"
+                        class="btn btn-light-secondary d-flex align-items-center me-3 me-sm-0 w-100" type="button"
+                        title="Qty per item digabung dari semua entitas">
+                        <i class="ph-duotone ph-stack icon-search me-2"></i>
+                        <span>Download Data Gabungan</span></button>
+                </div>
+                <div class="">
                     <div class="form-search w-100">
                         <i class="ph-duotone ph-magnifying-glass icon-search"></i>
                         <input type="search" id="search" class="form-control" placeholder="Search here...">
@@ -216,6 +223,21 @@
             let url =
                 "{{ route('stockCurrent.downloadReport', ['whid' => ':whid', 'cat' => ':cat', 'entitas' => ':entitas']) }}"
                 .replace(':whid', warehouse).replace(':cat', category).replace(':entitas', entitas);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.click();
+        });
+
+        $('#btnDownloadGabungan').on('click', function() {
+            let warehouse = $('#fl_werehouse').val() || 'all';
+            let category = $('#fl_category').val() || 'all';
+
+            let url =
+                "{{ route('stockCurrent.downloadReportGabungan', ['whid' => ':whid', 'cat' => ':cat']) }}"
+                .replace(':whid', warehouse).replace(':cat', category);
 
             const link = document.createElement('a');
             link.href = url;
