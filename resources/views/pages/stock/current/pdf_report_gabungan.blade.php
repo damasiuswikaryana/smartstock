@@ -172,14 +172,13 @@
                                 <th class="tb_head">SKU</th>
                                 <th class="tb_head">ITEM</th>
                                 <th class="tb_head">VARIANT</th>
-                                <th class="tb_head">ENTITIES</th>
                                 <th class="tb_head">QTY</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($categories as $category => $items)
                                 <tr>
-                                    <td class="tb_category" colspan="6">{{ $category }}</td>
+                                    <td class="tb_category" colspan="5">{{ $category }}</td>
                                 </tr>
                                 @foreach ($items as $stock)
                                     <tr>
@@ -187,11 +186,6 @@
                                         <td class="text-center">{{ $stock->item_varian->sku_varian }}</td>
                                         <td>{{ $stock->item_varian->name_varian }}</td>
                                         <td class="text-center">{{ $stock->item_varian->kode_varian }}</td>
-                                        <td class="text-center">
-                                            <small class="text-muted">
-                                                {{ $stock->entitas->implode(', ') }}
-                                            </small>
-                                        </td>
                                         <td class="text-center">{{ $stock->jumlah }}</td>
                                     </tr>
                                 @endforeach

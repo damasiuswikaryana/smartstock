@@ -79,8 +79,6 @@ class StockReportService
                     $first = $rows->first();
                     return (object) [
                         'item_varian'   => $first->item_varian,
-                        'entitas'       => $rows->map(fn($r) => optional($r->entitas)->entitas_name)
-                            ->filter()->unique()->values(),
                         'jumlah'        => $rows->sum('jumlah'),
                     ];
                 })->sortBy(fn($row) => $row->item_varian->name_varian)->values();
